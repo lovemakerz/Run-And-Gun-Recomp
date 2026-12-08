@@ -1,0 +1,27 @@
+﻿RUN AND GUN RECOMP — 1.0.0 | FABRICATION WINDOWS x64
+Recompiled by LoVeMaKeRz
+
+1. Décompresser l'intégralité de cette archive dans un dossier accessible en écriture.
+2. Double-cliquer PUBLIER.vbs. L'outil retrouve les ROM et shaders dans les versions voisines lorsque possible. Si nécessaire, sélectionner le dossier contenant rungun.zip (Europe AA, 1993 10.8). Aucun BIOS externe requis.
+3. Cliquer CRÉER LE ZIP UTILISATEUR. Les shaders et dépendances manquants sont récupérés automatiquement. Internet est nécessaire si le cache est incomplet. L'outil réutilise MSYS2 UCRT64 déjà installé sur le PC de développement.
+4. Ne pas fermer les fenêtres de validation Vulkan. Le ZIP n'est finalisé que si tous les contrôles CPU, BIOS et le lancement du véritable EXE réussissent. Cliquer Tester le jeu pour jouer dans une copie privée.
+5. Dans PUBLICATION, récupérer le ZIP RunAndGun_Recomp_1.0.0_Windows_x64_<date>.zip et son SHA-256. Ne pas distribuer les dossiers de travail, les ROM, les caches, les sauvegardes ni la copie privée test_joueur_v100.
+
+La distribution générée est autonome pour le joueur : pas de compilation ni téléchargement de shaders. Les 16 shaders et les DLL sont inclus. Au premier lancement, le joueur fournit son propre rungun.zip.
+Le joueur ne reçoit pas de diagnostic après une fermeture normale. Un crash, un diagnostic volontaire ou F6 conserve un rapport local. Les logs de fabrication sont toujours conservés dans publication_logs.
+
+Le moteur reste celui de la V104 validée ; les modifications portent sur le lanceur, la politique de diagnostics et la présentation de la release. Cette archive est l'outil de fabrication, PAS un exécutable précompilé. La publication Windows doit être validée sur le PC de développement. Les droits de redistribution du code traduit et les licences des dépendances doivent être vérifiés avant diffusion. Voir README.md et THIRD_PARTY.md.
+
+================================================================
+ENGLISH — WINDOWS x64 BUILD / PUBLICATION
+================================================================
+1. Extract the entire archive to a writable folder.
+2. Double-click PUBLIER.vbs. The tool finds ROMs and shaders in neighbouring versions when possible. If needed, choose the folder containing rungun.zip (Europe AA, 1993 10.8). No external BIOS is required.
+3. Click CREER LE ZIP UTILISATEUR (Create user ZIP). Missing shaders and dependencies are retrieved automatically. Internet access is needed if the cache is incomplete. The tool reuses MSYS2 UCRT64 already installed on the development PC.
+4. Do not close the Vulkan validation windows. The ZIP is finalized only after all CPU and BIOS checks and the actual EXE launch succeed. Click Tester le jeu (Test the game) to play in a private copy.
+5. In PUBLICATION, retrieve RunAndGun_Recomp_1.0.0_Windows_x64_<date>.zip and its SHA-256. Do not distribute working folders, ROMs, caches, saves or the private test_joueur_v100 copy.
+
+The generated player distribution is self-contained: no game compilation or shader downloads. All 16 shaders and the DLLs are included. On first launch the player provides their own rungun.zip.
+No diagnostic report is generated after normal exit. Crashes, requested benchmarks and F6 captures retain a local report. Build logs are always retained in publication_logs.
+
+The engine remains the validated V104; changes concern the launcher, diagnostic retention and release presentation. This archive is the build tool, NOT a precompiled executable. Windows publication must be validated on the development PC. Check redistribution rights for translated code and dependency licenses before distribution. See README.md and THIRD_PARTY.md.

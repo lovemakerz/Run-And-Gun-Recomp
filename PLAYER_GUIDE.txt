@@ -1,0 +1,99 @@
+﻿RUN AND GUN RECOMP - 1.0.0
+Recompiled by LoVeMaKeRz
+
+FRANCAIS
+1. Decompressez TOUT le ZIP dans un dossier accessible en ecriture (pas Program Files).
+2. Placez votre archive rungun.zip dans le dossier roms, sans la decompresser.
+   Set MAME : Run and Gun (ver EAA 1993 10.8), Europe Version AA.
+   Les CRC et SHA-256 sont controles au lancement. Les ensembles merged sont acceptes
+   si les 14 fichiers exacts ci-dessous sont presents a la racine du ZIP.
+   rungun2.zip et konamigx.zip ne sont pas requis pour ce premier jeu.
+   rungun.nv est l'EEPROM usine contenue dans le set, pas un BIOS externe.
+3. Double-cliquez sur RunAndGun.exe. Aucun compilateur, Python installe,
+   MSYS2, telechargement de shaders ou installation administrateur n'est necessaire.
+   Les donnees de jeu sont extraites localement. Un pilote Vulkan a jour est recommande.
+4. Echap ou START + SELECT : menu. Fleches/Croix : navigation ; A : valider ; B : retour.
+   Souris : survol, clic sur la ligne ou les fleches, clic droit pour revenir.
+   Curseur masque pendant le jeu, visible dans le menu.
+   Au demarrage, un rappel des commandes apparait pendant 5 secondes.
+   Manettes Xbox et DualShock 4 via SDL2 (XInput en secours) ;
+   clavier fleches, Z/X/C, 5 = credit, Entree = Start.
+   Menu Controles : selection du peripherique, configuration clavier et manette.
+   Tampon audio Normal (defaut), Faible ou Stable.
+   Les quatre presets sont disponibles, le defaut est 16:9 Original style (EasyMode 70%).
+   Graphismes : VSync Vulkan Auto/Activee/Desactivee ; resolution shader multipasse Native/1080p/720p.
+   La limite de sortie peut modifier le masque CRT ; elle ne change pas la resolution interne.
+5. En cas de ralentissements, lancer Diagnostic_Performance.exe. Les neuf tests
+   automatiques (dont deux matchs x3) ne modifient pas les sauvegardes. Envoyer le ZIP du dossier diagnostics.
+   Toutes les sauvegardes sont dans saves. Aucun rapport ZIP après une partie normale.
+   En cas de crash, diagnostic volontaire ou capture F6, un rapport local est conservé.
+   Les journaux temporaires sont supprimés après une fermeture normale.
+   Conservez saves lors d'une mise a jour. Ne distribuez pas les dossiers roms,
+   saves ni les donnees extraites dans app/engine.
+
+ENGLISH
+1. Extract the ENTIRE ZIP to a writable folder (not Program Files).
+2. Put your own rungun.zip in roms, without extracting it.
+   MAME set: Run and Gun (ver EAA 1993 10.8), Europe Version AA.
+   CRC and SHA-256 are checked at launch.
+   Merged sets work if all 14 required files below are present at ZIP root.
+   No external BIOS, rungun2.zip or konamigx.zip required. Factory EEPROM is rungun.nv in the set.
+3. Double-click RunAndGun.exe. No game compilation, compiler, Python installation,
+   MSYS2, shader download or administrator installation is required.
+   ROM assets are extracted locally. An up-to-date Vulkan driver is recommended.
+4. Escape or START + SELECT opens the menu. D-pad/arrows, A select, B back.
+   Mouse: hover, click a row or arrows, right-click to go back.
+   Cursor hidden during gameplay and visible in the menu.
+   A five-second control reminder appears on startup.
+   Xbox / DualShock 4 controllers via SDL2 (XInput fallback), or arrows,
+   Z/X/C, 5 = credit, Enter = Start. Controls menu: select device and remap keys/buttons.
+   Audio buffer: Normal (default), Low, Stable.
+   Four presets are available. Default preset: 16:9 Original style (EasyMode 70%).
+   Graphics: Vulkan VSync Auto/On/Off; multipass shader output Native/1080p/720p.
+   Capped output can change CRT mask appearance; internal resolution is unchanged.
+5. For performance issues, run Diagnostic_Performance.exe. Nine automatic tests (including two x3 matches)
+   leave saves untouched. Send the ZIP from diagnostics.
+   Saves remain in saves. No ZIP report after normal play. Crash reports, manual F6 captures
+   and requested benchmarks are retained in diagnostics. Temporary logs are removed after normal exit.
+   Keep saves for updates.
+   Do not redistribute roms, saves or the extracted files in app/engine.
+
+LINUX / STEAM DECK — FRANÇAIS (expérimental, NON validé)
+En mode Bureau, ouvrir Steam > Ajouter un jeu > Ajouter un jeu non-Steam > Parcourir.
+Sélectionner RunAndGun.exe, ouvrir Propriétés > Compatibilité et forcer Proton.
+Si nécessaire, définir le dossier de démarrage sur le dossier du jeu décompressé.
+Cliquer sur Jouer. Aucune version Linux native ; compatibilité, manettes et Vulkan à tester.
+
+LINUX / STEAM DECK — ENGLISH (experimental, NOT validated)
+In Desktop Mode, open Steam > Add a Game > Add a Non-Steam Game > Browse.
+Select RunAndGun.exe, open its Properties > Compatibility, and force Proton.
+Set Start In to the extracted game folder if needed. Then press Play.
+No native Linux version is supplied; compatibility, controller and Vulkan need testing.
+
+FICHIERS ROM REQUIS / REQUIRED ROM MEMBERS (octets / bytes)
+247-a06             CRC32 b8b2a67e  2097152 bytes
+247-a07             CRC32 0108142d  2097152 bytes
+247-a08             CRC32 3e315eef  2097152 bytes
+247-a09             CRC32 5ca7bc06  2097152 bytes
+247-a10             CRC32 a5ccd243  2097152 bytes
+247-a11             CRC32 c3f60854  2097152 bytes
+247-a12             CRC32 57a8d26e  131072 bytes
+247a05              CRC32 64e85430  131072 bytes
+247a13              CRC32 c5a8ef29  2097152 bytes
+247b01.23n          CRC32 2d774f27  1048576 bytes
+247b02.21n          CRC32 d088c9de  1048576 bytes
+247eaa03.bin        CRC32 f5c91ec0  524288 bytes
+247eaa04.bin        CRC32 0e62471f  524288 bytes
+rungun.nv           CRC32 7bbf0e3c  128 bytes
+
+Projet de fans non officiel, sans affiliation à Konami. Aucune ROM originale fournie.
+L'exécutable contient des traductions statiques du code du jeu ; vérifier les droits
+de redistribution de cet exécutable et les licences de chaque shader tiers avant diffusion.
+Voir THIRD_PARTY.txt. Le pilote peut compiler les pipelines des shaders à la première
+utilisation : ce n'est pas une compilation du jeu et aucun outil joueur n'est requis.
+
+Unofficial fan project, not affiliated with Konami. No original ROM files are supplied.
+The executable includes static translations of game code; the right to redistribute
+that executable and each third-party shader/license must be checked before public release.
+See THIRD_PARTY.txt. Driver shader pipeline compilation may occur on first use;
+this is not game compilation and requires no tools from the player.

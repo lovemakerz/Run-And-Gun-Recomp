@@ -1,0 +1,8 @@
+Sequence de commandes (ports actifs bas) extraite du diagnostic V096,
+sans ROM, sauvegarde, chemin utilisateur ni donnees personnelles.
+Format : debut fin port masque decimal, intervalles [debut,fin).
+Rejeu interne : moteur compile avec les assets locaux valides, mode script,
+RUNGUN_LIVE_SCRIPT=chemin absolu du fichier match_v097_inputs.txt,
+RUNGUN_LIVE_LIMIT=9200, RUNGUN_LIVE_SAMPLE=120, RUNGUN_PCM_ADVANCE=1,
+RUNGUN_AUDIO_LIVE=0, RUNGUN_WIDE=1. Utiliser une EEPROM de test.
+Ce test n'est pas impose lors de la publication utilisateur.

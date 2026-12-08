@@ -1,0 +1,12 @@
+{
+  "release": "1.0.0",
+  "engine_base": "0.0.104",
+  "base_sha256": "4f5bf3295f423e2ed7a1cc182bb4855b89fd380af7f67ed5d44527fefb10cbeb",
+  "core_c_h_inc_comp_files_unchanged": 75,
+  "automated_tests": 74,
+  "status": "passed",
+  "windows_full_build": "not run in this environment; mandatory in publisher",
+  "rom_included": false,
+  "diagnostics": "temporary logs removed on normal exit; failure/manual capture/benchmark kept",
+  "new_tests": 8
+}

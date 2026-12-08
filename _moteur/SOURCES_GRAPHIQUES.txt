@@ -1,0 +1,20 @@
+References de documentation materielle (MAME, sources BSD-3-Clause):
+https://github.com/mamedev/mame/blob/master/src/mame/konami/rungun.cpp
+https://github.com/mamedev/mame/blob/master/src/mame/konami/k053246_k053247_k055673.cpp
+https://github.com/mamedev/mame/blob/master/src/devices/video/k053936.cpp
+Implementation Python specifique au prototype, a partir des formats documentes. Pas de code MAME compile ou execute pour produire ces diagnostics. Les atlas utilisent des tuiles ROM originales et sont des diagnostics techniques, pas des captures de la borne.
+V012 : projection simple et par ligne, placement des sprites multi-tuiles, zoom et composition des couches, d'apres les registres et conventions documentes dans les references ci-dessus, ainsi que https://github.com/mamedev/mame/blob/master/src/mame/konami/k053246_k053247_k055673.h
+Voir LICENSE_REFERENCE.txt pour l'attribution des algorithmes de reference. Le rendu est un diagnostic Python hors ligne, pas une execution de MAME.
+
+V016 - Ports d'entree (reference materielle, pas de code MAME execute) :
+https://github.com/mamedev/mame/blob/master/src/mame/konami/rungun.cpp (sysregs_r, INPUT_PORTS_START rng)
+https://github.com/mamedev/mame/blob/master/src/mame/konami/konamipt.h (KONAMI8_B123_START)
+
+V023 : carte audio Z80 fixe et bancaire en lecture seule : https://github.com/mamedev/mame/blob/master/src/mame/konami/rungun.cpp (rungun_sound_map). Les ecritures sont journalisees, sans modifier les ROM.
+
+ENGLISH
+Hardware documentation references (MAME, BSD-3-Clause sources): see URLs above.
+Prototype-specific Python implementation based on documented formats. No MAME code is compiled or executed to produce these diagnostics. Atlases use original ROM tiles and are technical diagnostics, not arcade screenshots.
+V012: simple and per-line projection, multi-tile sprite placement, zoom and layer composition, based on the documented registers and conventions in the references above. See LICENSE_REFERENCE.txt for reference algorithm attribution. Rendering is an offline Python diagnostic, not MAME execution.
+V016: input ports (hardware reference, no MAME code executed): rungun.cpp (sysregs_r, INPUT_PORTS_START rng), konamipt.h (KONAMI8_B123_START).
+V023: fixed and banked read-only Z80 audio map: rungun.cpp (rungun_sound_map). Writes are logged without modifying ROMs.

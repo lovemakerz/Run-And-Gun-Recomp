@@ -1,0 +1,3 @@
+Emplacement reserve aux sauvegardes locales. Le ZIP joueur a son propre dossier saves. Aucune sauvegarde personnelle incluse.
+
+Reserved for local saves. The player ZIP has its own saves folder. No personal saves are included.
