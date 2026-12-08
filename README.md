@@ -20,6 +20,12 @@ An unofficial Windows x64 recompilation project for Konami's 1993 arcade basketb
 - V104 CPU/GPU overlap optimization and generic x86-64/SSE2 baseline with optional SSSE3/AVX2 pixel conversion.
 - No routine session reports: temporary logs are removed after normal exit. Crash reports, manual F6 captures and requested performance benchmarks remain local.
 
+## Screenshots / Captures d'écran
+
+| 16:9 Original Style | 16:9 HD Style |
+|:---:|:---:|
+| ![Original Style](images/RNG_Original_Style.png) | ![HD Style](images/RNG_HD_Style.png) |
+
 ### Play (Windows 10/11 x64)
 
 1. Obtain the validated Windows player ZIP from the release assets (not the source ZIP).
