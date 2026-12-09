@@ -1,5 +1,7 @@
 # Run and Gun Recomp
 
+Assisted by IA ( ChatGPT )
+
 **Version 1.0.0 — Recompiled by LoVeMaKeRz**
 
 [Français](#français) · [English](#english) · [Build / Compilation](#building-from-source)
