@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "name": "Run and Gun Recomp",
+  "repo": "lovemakerz/Run-And-Gun-Recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "rungun.zip",
+      "role": "game",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "zip"
+          ]
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "Start.cmd",
+      "Jouer.sh"
+    ],
+    "env": {
+      "RG_GAME": "{input:game}"
+    }
+  },
+  "saves": [
+    "saves"
+  ]
+}

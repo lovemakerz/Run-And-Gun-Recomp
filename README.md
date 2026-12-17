@@ -1,5 +1,20 @@
 # Run and Gun Recomp
 
+## Run and Gun Recomp v1.1.0
+
+Native Linux and Windows x64 builds. Includes controller and menu improvements, CRT profiles and automatic cursor hiding outside the menu. Use Esc or Start + Select for the menu.
+
+Extract into a writable folder. Supply your own **rungun.zip** in `roms/`. No ROMs or BIOS included.
+
+* Linux x64 requires SDL 3.2+, Python 3.10+, flock, ALSA and X11 or Wayland. Run `Jouer.sh`.
+* Windows x64 runs `RunAndGun.exe`.
+* RecompLauncher uses the included recomplauncher.json. Selected ZIPs are copied to roms/ on first use. Move existing copies aside before changing them.
+* Quiver Launcher users can add https://github.com/lovemakerz/Run-And-Gun-Recomp manually and select the program above if prompted.
+
+[Downloads](https://github.com/lovemakerz/Run-And-Gun-Recomp/releases/latest)
+
+## Previous Windows release (1.0.0)
+
 Assisted by IA ( ChatGPT )
 
 **Version 1.0.0 — Recompiled by LoVeMaKeRz**

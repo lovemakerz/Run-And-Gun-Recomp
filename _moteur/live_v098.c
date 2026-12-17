@@ -20,10 +20,6 @@
 #include "fullscreen_v059.h"
 #include "language_v088.h"
 #include "ui_v098.h"
-#else
-#include <X11/Xlib.h>
-#include <X11/Xutil.h>
-#include <X11/keysym.h>
 #endif
 static uint8_t terrain[0x200000],sprites[0x800000],text[0x20000],rgb[RG_PIXELS*3],wide_rgb[RG_WIDE_PIXELS*3];
 #include "resolution_v077.h"
@@ -69,8 +65,8 @@ unsigned rg_live_sprite_limit(unsigned site,unsigned old,unsigned value){
 }
 static unsigned last_scene_mode=256,last_scene_stage=256,last_scene_sub=256,last_wide_mode=256;
 void rg_live_scene(unsigned mode,unsigned stage,unsigned sub){scene_mode=mode;scene_stage=stage;scene_sub=sub;}
-static void wide_key_toggle(void){wide_mode=rg_wide_manual(wide_active);fprintf(stderr,"LIVE_WIDE mode=%u (%s)\n",wide_mode,rg_wide_mode_name(wide_mode));}
-static void wide_key_auto(void){wide_mode=RG_WIDE_AUTO;fprintf(stderr,"LIVE_WIDE mode=%u (%s)\n",wide_mode,rg_wide_mode_name(wide_mode));}
+static inline void wide_key_toggle(void){wide_mode=rg_wide_manual(wide_active);fprintf(stderr,"LIVE_WIDE mode=%u (%s)\n",wide_mode,rg_wide_mode_name(wide_mode));}
+static inline void wide_key_auto(void){wide_mode=RG_WIDE_AUTO;fprintf(stderr,"LIVE_WIDE mode=%u (%s)\n",wide_mode,rg_wide_mode_name(wide_mode));}
 static unsigned current_width(void){return wide_active?RG_WIDE_W:RG_W;}
 static unsigned visible_width(void){return (wide_active?RG_WIDE_W:RG_VISIBLE_W)*render_scale;}
 static unsigned display_width(void){return current_width()*render_scale;}
@@ -313,7 +309,7 @@ static int show_menu_overlay(HWND parent,int w,int h){
  int kind=menu.open?1:startup_visible()?2:0;
  if(!kind){hide_menu_overlay();return 1;}
  RECT r=overlay_rect(w,h,kind);int pw=r.right-r.left,ph=r.bottom-r.top;if(pw<=0||ph<=0)return 0;
- if(!menu_overlay){WNDCLASSA wc={0};wc.lpfnWndProc=overlay_proc;wc.hInstance=GetModuleHandleA(NULL);wc.lpszClassName="RunGunMenuOverlay096";wc.hCursor=LoadCursor(NULL,IDC_ARROW);if(!RegisterClassA(&wc)&&GetLastError()!=ERROR_CLASS_ALREADY_EXISTS)return 0;menu_overlay=CreateWindowExA(WS_EX_NOPARENTNOTIFY,wc.lpszClassName,"",WS_CHILD|WS_CLIPSIBLINGS,0,0,pw,ph,parent,NULL,wc.hInstance,NULL);if(!menu_overlay)return 0;}
+ if(!menu_overlay){WNDCLASSA wc={0};wc.lpfnWndProc=overlay_proc;wc.hInstance=GetModuleHandleA(NULL);wc.lpszClassName="RunGunMenuOverlay096";wc.hCursor=NULL;if(!RegisterClassA(&wc)&&GetLastError()!=ERROR_CLASS_ALREADY_EXISTS)return 0;menu_overlay=CreateWindowExA(WS_EX_NOPARENTNOTIFY,wc.lpszClassName,"",WS_CHILD|WS_CLIPSIBLINGS,0,0,pw,ph,parent,NULL,wc.hInstance,NULL);if(!menu_overlay)return 0;}
  RECT old={0};GetWindowRect(menu_overlay,&old);MapWindowPoints(HWND_DESKTOP,parent,(POINT*)&old,2);
  int changed=overlay_kind!=kind||!IsWindowVisible(menu_overlay)||old.left!=r.left||old.top!=r.top||old.right-old.left!=pw||old.bottom-old.top!=ph;
  overlay_kind=kind;
@@ -362,7 +358,10 @@ static void paint(HWND hWnd,HDC dc){
  if(!BitBlt(dc,0,0,w,h,back_dc,0,0,SRCCOPY))present_error("present");
 }
 static unsigned rg_host_teardown;
-static LRESULT CALLBACK wndproc(HWND h,UINT m,WPARAM w,LPARAM l){switch(m){case WM_SETCURSOR:if(LOWORD(l)==HTCLIENT){rg_apply_cursor();return TRUE;}break;case WM_MOUSEMOVE:case WM_LBUTTONDOWN:case WM_RBUTTONDOWN:if(m==WM_LBUTTONDOWN)SetFocus(h);rg_ui_mouse_event(h,m,l);return 0;case WM_SYSKEYDOWN:if(w==VK_RETURN&&(l&(1L<<29))){rg_alt_enter_consumed=1;if(!(l&(1L<<30))&&rg_toggle_fullscreen(h)){menu.custom=1;menu_settings_log();}return 0;}break;case WM_KEYDOWN:if(w==VK_F6){if(!(l&(1L<<30)))mark_requested=1;return 0;}if(w==VK_F4||w==VK_F5){if(!(l&(1L<<30))){unsigned before=wide_mode;if(w==VK_F4)wide_key_toggle();else wide_key_auto();if(before!=wide_mode)menu.custom=1;menu_settings_log();}return 0;}break;case WM_CLOSE:fprintf(stderr,"LIVE_QUIT_REQUEST source=window frame=%u\n",sprite_frame);if(!menu.open)rg_anchor_cursor();menu.open=1;menu.confirm=1;menu.service_confirm=0;rg_controls.capture=0;pending_mouse=(RGMouseAction){-1,0};pause_repaint=1;rg_refresh_cursor();return 0;case WM_DESTROY:fputs(rg_host_teardown?"LIVE_WINDOW_CLEANUP\n":"LIVE_QUIT_SOURCE window_destroy\n",stderr);quit=1;PostQuitMessage(0);return 0;case WM_ERASEBKGND:return 1;case WM_PAINT:{PAINTSTRUCT ps;HDC dc=BeginPaint(h,&ps);if(pause_active)pause_repaint=1;else if(dc)paint(h,dc);EndPaint(h,&ps);return 0;}default:break;}return DefWindowProcA(h,m,w,l);}
+static LRESULT CALLBACK wndproc(HWND h,UINT m,WPARAM w,LPARAM l){switch(m){
+ case WM_SETFOCUS:case WM_WINDOWPOSCHANGED:
+  rg_refresh_cursor();break;
+ case WM_SETCURSOR:if(LOWORD(l)==HTCLIENT){rg_apply_cursor();return TRUE;}break;case WM_MOUSEMOVE:case WM_LBUTTONDOWN:case WM_RBUTTONDOWN:if(m==WM_LBUTTONDOWN)SetFocus(h);rg_ui_mouse_event(h,m,l);return 0;case WM_SYSKEYDOWN:if(w==VK_RETURN&&(l&(1L<<29))){rg_alt_enter_consumed=1;if(!(l&(1L<<30))&&rg_toggle_fullscreen(h)){menu.custom=1;menu_settings_log();}return 0;}break;case WM_KEYDOWN:if(w==VK_F6){if(!(l&(1L<<30)))mark_requested=1;return 0;}if(w==VK_F4||w==VK_F5){if(!(l&(1L<<30))){unsigned before=wide_mode;if(w==VK_F4)wide_key_toggle();else wide_key_auto();if(before!=wide_mode)menu.custom=1;menu_settings_log();}return 0;}break;case WM_CLOSE:fprintf(stderr,"LIVE_QUIT_REQUEST source=window frame=%u\n",sprite_frame);if(!menu.open)rg_anchor_cursor();menu.open=1;menu.confirm=1;menu.service_confirm=0;rg_controls.capture=0;pending_mouse=(RGMouseAction){-1,0};pause_repaint=1;rg_refresh_cursor();return 0;case WM_DESTROY:fputs(rg_host_teardown?"LIVE_WINDOW_CLEANUP\n":"LIVE_QUIT_SOURCE window_destroy\n",stderr);quit=1;PostQuitMessage(0);return 0;case WM_ERASEBKGND:return 1;case WM_PAINT:{PAINTSTRUCT ps;HDC dc=BeginPaint(h,&ps);if(pause_active)pause_repaint=1;else if(dc)paint(h,dc);EndPaint(h,&ps);return 0;}default:break;}return DefWindowProcA(h,m,w,l);}
 static void host_close(void){
 #ifdef RG_MULTIPASS
  rg_mp_report();
@@ -374,7 +373,7 @@ static int host_open(void){SetProcessDPIAware();rg_controls_load();fprintf(stder
 #ifdef RG_MULTIPASS
  menu.shader_mask=envnum("RUNGUN_MP_MASK",0)&0x1f000u;
 #endif
- if(menu.crt>=12u&&!(menu.shader_mask&(1u<<menu.crt)))menu.crt=RG_CRT_PVM;menu.strength=rg_menu_clamp(envnum("RUNGUN_CRT_STRENGTH",70),100,70);menu.volume=rg_menu_clamp(envnum("RUNGUN_VOLUME",100),100,100);rg_audio_host_volume(menu.volume);menu_settings_log();WNDCLASSA wc={0};wc.lpfnWndProc=wndproc;wc.hInstance=GetModuleHandleA(NULL);wc.lpszClassName="RunGunRecompV098";wc.hCursor=LoadCursor(NULL,IDC_ARROW);if(!RegisterClassA(&wc))return 0;RECT r={0,0,RG_WINDOW_W,RG_WINDOW_H};AdjustWindowRect(&r,WS_OVERLAPPEDWINDOW,FALSE);hwnd=CreateWindowA(wc.lpszClassName,"Run and Gun Recomp V0.0.104 - Recompiled by LoVeMaKeRz",WS_OVERLAPPEDWINDOW|WS_VISIBLE|WS_CLIPCHILDREN,CW_USEDEFAULT,CW_USEDEFAULT,r.right-r.left,r.bottom-r.top,NULL,NULL,wc.hInstance,NULL);if(!hwnd)return 0;SetForegroundWindow(hwnd);SetFocus(hwnd);rg_refresh_cursor();rg_sdl_init();if(envnum("RUNGUN_FULLSCREEN",1)==1)rg_toggle_fullscreen(hwnd);else fputs("LIVE_DISPLAY_MODE fullscreen=0\n",stderr);xi=LoadLibraryA("xinput1_4.dll");if(!xi)xi=LoadLibraryA("xinput9_1_0.dll");if(xi){FARPROC fn=GetProcAddress(xi,"XInputGetState");memcpy(&getpad,&fn,sizeof getpad);}allow_unfocused_pad=envnum("RUNGUN_PAD_FULLSCREEN_UNFOCUSED",0)!=0;fprintf(stderr,"LIVE_PAD_API available=%u fullscreen_unfocused=%u\n",getpad!=NULL,allow_unfocused_pad);atexit(input_report);timer_resolution=timeBeginPeriod(1)==TIMERR_NOERROR;fprintf(stderr,"LIVE_TIMER 1ms=%u\n",timer_resolution);atexit(host_close);return 1;}
+ if(menu.crt>=12u&&!(menu.shader_mask&(1u<<menu.crt)))menu.crt=RG_CRT_PVM;menu.strength=rg_menu_clamp(envnum("RUNGUN_CRT_STRENGTH",70),100,70);menu.volume=rg_menu_clamp(envnum("RUNGUN_VOLUME",100),100,100);rg_audio_host_volume(menu.volume);menu_settings_log();WNDCLASSA wc={0};wc.lpfnWndProc=wndproc;wc.hInstance=GetModuleHandleA(NULL);wc.lpszClassName="RunGunRecompV098";wc.hCursor=NULL;if(!RegisterClassA(&wc))return 0;RECT r={0,0,RG_WINDOW_W,RG_WINDOW_H};AdjustWindowRect(&r,WS_OVERLAPPEDWINDOW,FALSE);hwnd=CreateWindowA(wc.lpszClassName,"Run and Gun Recomp V0.0.104 - Recompiled by LoVeMaKeRz",WS_OVERLAPPEDWINDOW|WS_VISIBLE|WS_CLIPCHILDREN,CW_USEDEFAULT,CW_USEDEFAULT,r.right-r.left,r.bottom-r.top,NULL,NULL,wc.hInstance,NULL);if(!hwnd)return 0;SetForegroundWindow(hwnd);SetFocus(hwnd);rg_refresh_cursor();rg_sdl_init();if(envnum("RUNGUN_FULLSCREEN",1)==1)rg_toggle_fullscreen(hwnd);else fputs("LIVE_DISPLAY_MODE fullscreen=0\n",stderr);xi=LoadLibraryA("xinput1_4.dll");if(!xi)xi=LoadLibraryA("xinput9_1_0.dll");if(xi){FARPROC fn=GetProcAddress(xi,"XInputGetState");memcpy(&getpad,&fn,sizeof getpad);}allow_unfocused_pad=envnum("RUNGUN_PAD_FULLSCREEN_UNFOCUSED",0)!=0;fprintf(stderr,"LIVE_PAD_API available=%u fullscreen_unfocused=%u\n",getpad!=NULL,allow_unfocused_pad);atexit(input_report);timer_resolution=timeBeginPeriod(1)==TIMERR_NOERROR;fprintf(stderr,"LIVE_TIMER 1ms=%u\n",timer_resolution);atexit(host_close);return 1;}
 static RGPad pad={RG_PAD_NONE,0};
 static unsigned last_pad=99,last_focus=99,last_allowed=99,last_pad_packet=0;
 static unsigned pad_packets=0,pad_failures=0,pad_switches=0,focus_losses=0;
@@ -462,16 +461,23 @@ static int host_pause_if_needed(const uint8_t *state,size_t size,unsigned frame)
 }
 
 #else
-static Display *display;static Window window;static GC gc;static XImage *image;static Atom wm_delete;
+#include "linux_sdl.h"
 static uint64_t now_ns(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return (uint64_t)t.tv_sec*1000000000u+t.tv_nsec;}
 static void sleep_ms(void){struct timespec t={0,1000000};nanosleep(&t,NULL);}
 static void rg_wait_tail(uint64_t until){while(now_ns()<until){}}
-static void host_close(void){if(image)XDestroyImage(image);if(display){XFreeGC(display,gc);XDestroyWindow(display,window);XCloseDisplay(display);}}
-static int host_open(void){display=XOpenDisplay(NULL);if(!display)return 0;int s=DefaultScreen(display);window=XCreateSimpleWindow(display,RootWindow(display,s),0,0,RG_WINDOW_W,RG_WINDOW_H,0,0,0);XStoreName(display,window,"Run and Gun Recomp V0.0.104 - experimental / audio");XSelectInput(display,window,ExposureMask|KeyPressMask|StructureNotifyMask);wm_delete=XInternAtom(display,"WM_DELETE_WINDOW",False);XSetWMProtocols(display,window,&wm_delete,1);gc=XCreateGC(display,window,0,NULL);image=XCreateImage(display,DefaultVisual(display,s),DefaultDepth(display,s),ZPixmap,0,NULL,RG_WINDOW_W,RG_WINDOW_H,32,0);if(!image)return 0;image->data=calloc((size_t)image->bytes_per_line,image->height);if(!image->data)return 0;XSizeHints hint={0};hint.flags=PMinSize|PMaxSize;hint.min_width=hint.max_width=RG_WINDOW_W;hint.min_height=hint.max_height=RG_WINDOW_H;XSetWMNormalHints(display,window,&hint);XMapWindow(display,window);XFlush(display);atexit(host_close);return 1;}
-static int keymap(const char *map,KeySym key){KeyCode c=XKeysymToKeycode(display,key);return c&&((unsigned char)map[c>>3]&(1u<<(c&7)));}
-static void host_poll(void){while(XPending(display)){XEvent e;XNextEvent(display,&e);if(e.type==ClientMessage&&(Atom)e.xclient.data.l[0]==wm_delete)quit=1;}char map[32];Window f;int rev;XGetInputFocus(display,&f,&rev);keys=coin=0;if(f!=window)return;XQueryKeymap(display,map);static int f4_prev,f5_prev,f6_prev;int f4=keymap(map,XK_F4),f5=keymap(map,XK_F5),f6=keymap(map,XK_F6);if(f6&&!f6_prev)mark_requested=1;f6_prev=f6;if(f4&&!f4_prev)wide_key_toggle();if(f5&&!f5_prev)wide_key_auto();f4_prev=f4;f5_prev=f5;static int f2_prev;int f2=keymap(map,XK_F2);if(f2&&!f2_prev)service_pulse();f2_prev=f2;if(keymap(map,XK_Escape))quit=1;keys=rg_host_directions(keymap(map,XK_Left),keymap(map,XK_Right),keymap(map,XK_Up),keymap(map,XK_Down))|(keymap(map,XK_z)?16:0)|(keymap(map,XK_x)?32:0)|(keymap(map,XK_c)?64:0)|(keymap(map,XK_Return)?128:0);coin=keymap(map,XK_5);}
-static unsigned long channel(unsigned v,unsigned long mask){if(!mask)return 0;unsigned shift=0;while(!(mask&1)){mask>>=1;shift++;}return ((v*mask+127)/255)<<shift;}
-static void host_draw(void){RGDisplayRect r=wide_active?rg_display_rect_wide(RG_WINDOW_W,RG_WINDOW_H):rg_display_rect(RG_WINDOW_W,RG_WINDOW_H);const uint8_t *src=display_rgb();unsigned sw=display_width(),vw=visible_width();memset(image->data,0,(size_t)image->bytes_per_line*image->height);for(int y=0;y<r.h;y++){unsigned sy=(unsigned)y*display_height()/(unsigned)r.h;for(int x=0;x<r.w;x++){unsigned sx=(unsigned)x*vw/(unsigned)r.w;size_t i=((size_t)sy*sw+sx)*3;unsigned long c=channel(src[i],image->red_mask)|channel(src[i+1],image->green_mask)|channel(src[i+2],image->blue_mask);XPutPixel(image,r.x+x,r.y+y,c);}}XPutImage(display,window,gc,image,0,0,0,0,RG_WINDOW_W,RG_WINDOW_H);XFlush(display);}
+static int host_open(void){
+ return lopen("Run and Gun Recomp","linux-settings.txt");
+}
+static void host_poll(void){
+ unsigned bits=lpoll();
+ keys=bits&255;coin=(bits>>8)&1;quit=lquit;
+ resolution=rg_mp_source_scale(crt_ids[lfilter],lscale);wide_mode=lwide?RG_WIDE_AUTO:RG_WIDE_OFF;
+ if(lservice){service_pulse();lservice=0;}
+ if(lcapture){mark_requested=1;lcapture=0;}
+}
+static void host_draw(void){
+ ldraw(display_rgb(),visible_width(),display_height(),display_width()*3,SDL_PIXELFORMAT_RGB24);
+}
 static int host_pause_if_needed(const uint8_t *state,size_t size,unsigned frame){(void)state;(void)size;(void)frame;return 0;}
 #endif
 typedef struct {uint64_t total,base,hd,present,max;unsigned frames,late;} RGScalePerf;

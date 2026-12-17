@@ -37,7 +37,7 @@ def signature(roms,cc,shader_sources=None):
         s['shader_compiler_sha256']=digest(Path(shader_compiler))
     s['multipass_header_sha256']=digest(SHADER_CACHE/'runtime'/'librashader.h') if os.name=='nt' and runtime_valid(SHADER_CACHE) else None
     s['host_flags']=['-O2']+(['-DRG_VULKAN'] if os.name=='nt' else []);s['flags_description']='Generic x86-64 SSE2 baseline (no mandatory SSE3/AVX); CPU dispatch O0; helpers O2, Z80 dispatch O1, host/renderer O2, HD band workers'
-    s['libs']=(['-lgdi32','-luser32','-lwinmm'] if os.name=='nt' else ['-lX11','-ldl','-pthread'])+['-lm']
+    s['libs']=(['-lgdi32','-luser32','-lwinmm'] if os.name=='nt' else ['-l:libSDL3.so.0','-ldl','-pthread'])+['-lm']
     return s
 
 def valid(folder,s):
